@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111610">
+  <!-- A tab title is only a label. It does not change the website's domain or identity. -->
+  <title>Cloud Arcade — Unofficial Gaming Demo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root{--bg:#111610;--surface:#1b2119;--ink:#f4f7ee;--muted:#a9b2a2;--green:#b5f36c;--line:#343c2f;--display:"Barlow Condensed",sans-serif;--body:"Manrope",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+    button,input{font:inherit}
+    button,a,input{outline-offset:5px}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .notice{padding:10px 24px;text-align:center;font-size:11px;letter-spacing:.04em;background:#242c1d;color:#c8d2bd}
+    header{max-width:1440px;margin:auto;padding:25px 5%;display:flex;align-items:center;gap:45px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.05em;font-size:21px;white-space:nowrap}
+    .brandmark{width:31px;height:31px;display:grid;place-items:center;background:var(--green);color:var(--bg);border-radius:50%;font-size:22px}
+    nav{display:flex;gap:28px;font-size:13px;color:var(--muted)}
+    nav a:hover{color:var(--green)}
+    .status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+    main{max-width:1440px;margin:auto;padding:0 5%}
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:530px;position:relative;align-items:center;gap:32px}
+    .eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--green)}
+    .eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+    h1{font-family:var(--display);font-size:clamp(70px,8vw,120px);line-height:.88;letter-spacing:-.015em;text-transform:uppercase;margin:25px 0}
+    h1 span{color:var(--green)}
+    .intro{max-width:370px;line-height:1.8;color:var(--muted);font-size:14px}
+    .actions{display:flex;align-items:center;gap:25px;margin-top:30px}
+    .primary{border:0;background:var(--green);color:#18220e;padding:16px 25px;font-size:12px;font-weight:800;transition:transform .2s,background .2s}
+    .primary:hover{background:#cdfd95;transform:translateY(-3px)}
+    .primary:active{transform:translateY(0)}
+    .textlink{font-size:12px;font-weight:700;border-bottom:1px solid var(--line);padding:10px 0}
+    .textlink:hover{color:var(--green)}
+    .hero-art{position:relative;height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#384923 0%,transparent 64%);display:grid;place-items:center}
+    .orbit{position:absolute;width:370px;height:370px;border:1px solid #485634;border-radius:50%;transform:rotate(-20deg) scaleY(.63)}
+    .orbit.two{width:460px;height:460px;transform:rotate(45deg) scaleY(.7);border-style:dashed;opacity:.6}
+    .controller{width:90%;max-width:430px;position:relative;z-index:1;filter:drop-shadow(0 30px 22px #0008);transform:rotate(-13deg);animation:float 6s ease-in-out infinite}
+    .art-label{position:absolute;bottom:30px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:var(--muted)}
+    .art-label strong{color:var(--green)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-top:38px;border-top:1px solid var(--line);margin-bottom:25px}
+    .kicker{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+    h2{font-family:var(--display);font-size:38px;text-transform:uppercase;margin:7px 0 0}
+    .filters{display:flex;gap:8px}
+    .filter{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 14px;font-size:11px;border-radius:30px;transition:.2s}
+    .filter:hover,.filter[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#15200c}
+    .games{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .game{min-width:0;animation:reveal .65s both}
+    .game:nth-child(2){animation-delay:.12s}
+    .game:nth-child(3){animation-delay:.24s}
+    .game[hidden]{display:none}
+    .poster{position:relative;height:280px;overflow:hidden;display:flex;align-items:end;padding:25px;isolation:isolate}
+    .poster:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#0008);z-index:-1}
+    .game:hover .poster svg{transform:scale(1.06)}
+    .poster svg{position:absolute;width:100%;height:100%;inset:0;z-index:-2;transition:transform .5s;object-fit:cover}
+    .poster-title{font-family:var(--display);font-size:48px;font-weight:700;line-height:.9;text-transform:uppercase;letter-spacing:.01em}
+    .tag{position:absolute;top:16px;left:16px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;padding:6px 9px;background:#111a;backdrop-filter:blur(8px)}
+    .game-info{display:flex;align-items:center;justify-content:space-between;margin-top:17px;gap:10px}
+    .game-info h3{font-size:14px;margin:0 0 5px}
+    .game-info p{font-size:11px;color:var(--muted);margin:0}
+    .play{width:37px;height:37px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--green);transition:.2s}
+    .play:hover{background:var(--green);color:var(--bg);transform:rotate(-10deg)}
+    .alias-section{margin-top:65px;padding:32px 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .alias-section h2{font-size:29px}
+    .alias-section p{color:var(--muted);font-size:12px;line-height:1.8;max-width:480px}
+    label{display:block;font-size:11px;margin-bottom:10px;color:var(--muted)}
+    .input-row{display:flex;gap:10px}
+    input{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);padding:13px;color:var(--ink);font-size:12px}
+    .small-button{background:var(--green);border:0;padding:0 20px;font-size:11px;font-weight:800;white-space:nowrap}
+    .small-button:hover{background:#cdfd95}
+    #alias-status{min-height:20px}
+    footer{max-width:1440px;margin:auto;padding:26px 5%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;line-height:1.7}
+    dialog{background:#182016;color:var(--ink);border:1px solid #526342;width:min(560px,90vw);padding:32px}
+    dialog::backdrop{background:#060a06cc;backdrop-filter:blur(8px)}
+    .dialog-top{display:flex;align-items:center;justify-content:space-between}
+    .close{color:var(--ink);background:none;border:1px solid var(--line);width:34px;height:34px;font-size:20px}
+    .demo-screen{margin:25px 0;height:200px;background:radial-gradient(ellipse at bottom,#526a27,transparent 65%),repeating-linear-gradient(0deg,transparent 0 19px,#b5f36c10 20px),#0b100a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+    .demo-screen strong{font-family:var(--display);font-size:42px;text-transform:uppercase}
+    .demo-screen span,dialog p{font-size:12px;color:var(--muted);line-height:1.8}
+    .reveal{animation:reveal .8s both}
+    @keyframes reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{50%{transform:translateY(-12px) rotate(-9deg)}}
+    @media(max-width:850px){header{gap:25px}.status{display:none}.hero{min-height:480px;gap:0}.hero-art{height:350px}.orbit{width:260px;height:260px}.orbit.two{width:310px;height:310px}.poster{height:235px}.poster-title{font-size:38px}}
+    @media(max-width:600px){.notice{font-size:10px}header{padding:20px 6%;justify-content:space-between}nav{gap:16px;font-size:11px}.brand{font-size:18px}main{padding:0 6%}.hero{grid-template-columns:1fr;padding-top:40px}.hero-art{height:290px}.controller{max-width:300px}.intro{max-width:100%}h1{font-size:82px}.section-head{align-items:start;flex-direction:column}.games{grid-template-columns:1fr}.poster{height:310px}.poster-title{font-size:56px}.game{margin-bottom:14px}.alias-section{grid-template-columns:1fr;gap:15px;margin-top:40px}footer{flex-direction:column}.art-label{bottom:15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <div class="notice">INDEPENDENT UI CONCEPT · Not Xbox Cloud Gaming. Not affiliated with Microsoft. No real game streaming.</div>
+  <header>
+    <a href="#" class="brand" aria-label="Cloud Arcade home"><span class="brandmark" aria-hidden="true">↗</span>cloud arcade</a>
+    <nav aria-label="Main navigation"><a href="#library">Discover</a><a href="#alias">Tab alias</a></nav>
+    <div class="status"><span class="dot"></span> DEMO MODE</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="reveal">
+        <div class="eyebrow">Your next adventure, imagined</div>
+        <h1 id="hero-title">Less waiting.<br><span>More play.</span></h1>
+        <p class="intro">A cloud-gaming-inspired playground. Explore fictional worlds in an independent interface built for the love of play.</p>
+        <div class="actions">
+          <a class="primary" href="#library">Explore the library ↗</a>
+          <a class="textlink" href="#alias">Make it yours</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <svg class="controller" viewBox="0 0 500 330" fill="none">
+          <defs>
+            <linearGradient id="shell" x1="160" y1="60" x2="330" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#eff5df"/><stop offset=".5" stop-color="#bac9a2"/><stop offset="1" stop-color="#6b7b56"/></linearGradient>
+            <linearGradient id="edge"><stop stop-color="#606d51"/><stop offset="1" stop-color="#293222"/></linearGradient>
+          </defs>
+          <path d="M109 94C125 58 166 47 199 63L301 63C336 47 376 58 392 94L448 243C467 307 404 328 370 279L330 233H170L131 279C95 328 33 306 53 243Z" fill="url(#edge)"/>
+          <path d="M107 82C125 47 165 39 201 56H299C335 39 376 48 393 82L444 228C460 285 405 308 373 262L334 218H166L127 262C94 308 39 285 56 228Z" fill="url(#shell)" stroke="#d1ddbc" stroke-width="2"/>
+          <path d="M155 58L198 65M301 65L346 58" stroke="#303d28" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="159" cy="121" r="38" fill="#768567"/><circle cx="159" cy="119" r="29" fill="#20291c" stroke="#48553a" stroke-width="6"/>
+          <circle cx="294" cy="180" r="34" fill="#7b8b69"/><circle cx="294" cy="178" r="25" fill="#20291c" stroke="#48553a" stroke-width="5"/>
+          <path d="M192 155H210V173H228V192H210V210H192V192H174V173H192Z" fill="#26301f" stroke="#586648" stroke-width="3"/>
+          <g fill="#25321c" stroke="#677750" stroke-width="3"><circle cx="352" cy="95" r="14"/><circle cx="380" cy="124" r="14"/><circle cx="324" cy="124" r="14"/><circle cx="352" cy="152" r="14"/></g>
+          <g fill="#c4ef91" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="352" y="100">△</text><text x="380" y="129">○</text><text x="324" y="129">□</text><text x="352" y="157">◇</text></g>
+          <circle cx="250" cy="95" r="12" fill="#d0e1b6"/><path d="M245 98L255 88M246 88H255V97" stroke="#344329" stroke-width="2"/>
+          <rect x="223" y="127" width="12" height="5" rx="2" fill="#4c5b3c"/><rect x="264" y="127" width="12" height="5" rx="2" fill="#4c5b3c"/>
+        </svg>
+        <div class="art-label"><span>NO DOWNLOADS. JUST A CONCEPT.</span><strong>DESIGNED TO PLAY ↗</strong></div>
+      </div>
+    </section>
+
+    <section id="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <div><span class="kicker">The discovery collection / 03 titles</span><h2 id="library-title">Find your next world.</h2></div>
+        <div class="filters" aria-label="Filter games">
+          <button class="filter" data-filter="all" aria-pressed="true">All games</button>
+          <button class="filter" data-filter="adventure" aria-pressed="false">Adventure</button>
+          <button class="filter" data-filter="racing" aria-pressed="false">Racing</button>
+        </div>
+      </div>
+      <div class="games">
+        <article class="game" data-category="adventure">
+          <div class="poster">
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b75d33"/><stop offset="1" stop-color="#f1b65b"/></linearGradient></defs>
+              <path fill="url(#sky)" d="M0 0H400V320H0z"/><circle cx="280" cy="95" r="56" fill="#ffe5a1"/>
+              <path d="M0 210L80 130L143 196L222 100L340 214L400 164V320H0Z" fill="#985332"/>
+              <path d="M0 243L111 185L173 240L281 175L400 233V320H0Z" fill="#4f3e2d"/>
+              <path d="M180 320L195 210H205L240 320" fill="#dcad6b"/>
+              <path d="M197 205V180L203 171L210 180V205Z" fill="#18211a"/>
+            </svg>
+            <span class="tag">Fictional title · Adventure</span><div class="poster-title">The last<br>horizon</div>
+          </div>
+          <div class="game-info"><div><h3>The Last Horizon</h3><p>A journey beyond the familiar.</p></div><button class="play" data-game="The Last Horizon" aria-label="Preview The Last Horizon">▶</button></div>
+        </article>
+        <article class="game" data-category="racing">
+          <div class="poster">
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path fill="#173d43" d="M0 0H400V320H0z"/><circle cx="285" cy="80" r="90" fill="#a7d8bd"/>
+              <path d="M0 175L70 90L150 186L235 112L400 213V320H0Z" fill="#2d6664"/>
+              <path d="M-50 320L264 131H303L145 320" fill="#19282c"/>
+              <path d="M55 320L283 135" stroke="#bcdbc0" stroke-width="3" stroke-dasharray="24 22"/>
+              <g transform="translate(147 158) rotate(-17)"><path d="M0 45L12 13L70 8L98 27L106 52L0 59Z" fill="#d7ee8e"/><path d="M21 18L65 14L82 29L13 33Z" fill="#253d3a"/><path d="M0 49L105 43" stroke="#6c8651" stroke-width="4"/><circle cx="20" cy="55" r="10" fill="#101d20"/><circle cx="85" cy="50" r="10" fill="#101d20"/></g>
+              <path d="M0 101L120 47M300 221L400 186M0 141L79 107" stroke="#a7d8bd" opacity=".4" stroke-width="2"/>
+            </svg>
+            <span class="tag">Fictional title · Racing</span><div class="poster-title">Overdrive<br>coast</div>
+          </div>
+          <div class="game-info"><div><h3>Overdrive Coast</h3><p>Take the scenic route. At full speed.</p></div><button class="play" data-game="Overdrive Coast" aria-label="Preview Overdrive Coast">▶</button></div>
+        </article>
+        <article class="game" data-category="adventure">
+          <div class="poster">
+            <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path fill="#25312b" d="M0 0H400V320H0z"/><circle cx="220" cy="108" r="83" fill="#c5d7a5"/>
+              <path d="M120 320V159Q120 66 205 66Q290 66 290 159V320" fill="#485f42"/>
+              <path d="M145 320V160Q145 93 205 93Q265 93 265 160V320" fill="#101f19"/>
+              <path d="M146 260L205 125L265 260Z" fill="#a1bc6b" opacity=".4"/>
+              <path d="M0 320V129L31 110L42 320M345 320L353 80L380 68L400 320" fill="#121f19"/>
+              <path d="M68 320L82 201H108L119 320M294 320L310 226H331L345 320" fill="#30412b"/>
+              <path d="M201 228V200L207 193L214 202V229Z" fill="#e7e9c1"/>
+              <g fill="#deedb4"><circle cx="77" cy="74" r="2"/><circle cx="320" cy="142" r="2"/><circle cx="190" cy="42" r="2"/><circle cx="110" cy="195" r="2"/></g>
+            </svg>
+            <span class="tag">Fictional title · Adventure</span><div class="poster-title">Echoes of<br>the wild</div>
+          </div>
+          <div class="game-info"><div><h3>Echoes of the Wild</h3><p>Some secrets are worth getting lost for.</p></div><button class="play" data-game="Echoes of the Wild" aria-label="Preview Echoes of the Wild">▶</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="alias-section" id="alias" aria-labelledby="alias-title">
+      <div>
+        <span class="kicker">Behind the interface</span>
+        <h2 id="alias-title">A different name. The same site.</h2>
+        <p>A tab alias changes the browser tab’s title—not its URL or the website you’re on. Try a custom name below. This page stays clearly labeled as an unofficial demo, rather than pretending to be Xbox.</p>
+      </div>
+      <form id="alias-form">
+        <label for="alias-input">Your browser-tab name</label>
+        <div class="input-row"><input id="alias-input" maxlength="45" placeholder="e.g. My Gaming Lounge" value="Cloud Arcade" required><button class="small-button" type="submit">Apply ↗</button></div>
+        <p id="alias-status" role="status" aria-live="polite">Every title includes “Unofficial Gaming Demo.”</p>
+      </form>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> Cloud Arcade · Independent design concept</span><span>Xbox is a Microsoft trademark. This demo is not affiliated with or endorsed by Microsoft.</span></footer>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="dialog-top"><span class="eyebrow">Local interface preview</span><button class="close" aria-label="Close preview">×</button></div>
+    <div class="demo-screen"><strong id="preview-title">Game preview</strong><span>FICTIONAL GAME · DEMO ONLY</span></div>
+    <p>You’re viewing a UI simulation, not a live game stream. No Xbox connection, sign-in, or subscription is involved.</p>
+    <button class="primary close-preview">Back to discovery ↗</button>
+  </dialog>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const filters = document.querySelectorAll('.filter');
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+        document.querySelectorAll('.game').forEach(game => {
+          game.hidden = button.dataset.filter !== 'all' && game.dataset.category !== button.dataset.filter;
+        });
+      });
+    });
+
+    const preview = document.getElementById('preview');
+    document.querySelectorAll('.play').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('preview-title').textContent = button.dataset.game;
+        preview.showModal();
+      });
+    });
+    preview.querySelectorAll('.close, .close-preview').forEach(button => {
+      button.addEventListener('click', () => preview.close());
+    });
+    preview.addEventListener('click', event => {
+      const bounds = preview.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) preview.close();
+    });
+
+    document.getElementById('alias-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const alias = document.getElementById('alias-input').value.trim();
+      if (!alias) {
+        document.getElementById('alias-status').textContent = 'Please enter a name.';
+        return;
+      }
+      // document.title changes only the tab label, never the domain.
+      document.title = alias + ' — Unofficial Gaming Demo';
+      document.getElementById('alias-status').textContent = 'Tab title updated. The site address and demo identity are unchanged.';
+    });
+  </script>
+</body>
+</html>
