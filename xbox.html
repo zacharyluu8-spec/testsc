@@ -2,63 +2,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xbox Gaming</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortnite Cloud</title>
 
-    body {
-      margin: 0;
-      background: #111;
-      font-family: Arial, sans-serif;
-      color: white;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    header {
-      background: #107c10;
-      padding: 15px;
-      font-size: 22px;
-      font-weight: bold;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+      radial-gradient(circle at 50% 20%, #374c83, transparent 45%),
+      linear-gradient(135deg, #10152c, #080b16);
+}
 
-    iframe {
-      width: 100%;
-      height: calc(100vh - 60px);
-      border: none;
-      background: #111;
-    }
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff20;
+}
 
-    .fallback {
-      text-align: center;
-      padding: 20px;
-    }
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
 
-    a {
-      color: white;
-      background: #107c10;
-      padding: 12px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-    }
-  </style>
+.logo span {
+    color: #65a5ff;
+}
+
+main {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+}
+
+.panel {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 50px 25px;
+    border: 1px solid #ffffff25;
+    border-radius: 22px;
+    background: #ffffff0c;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.tag {
+    color: #8bbaff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 65px);
+    margin: 18px 0;
+}
+
+.description {
+    color: #bdc7dd;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.play {
+    display: block;
+    max-width: 360px;
+    width: 100%;
+    padding: 19px;
+    margin: 14px auto;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.play:hover {
+    transform: scale(1.04);
+    filter: brightness(1.15);
+}
+
+.xbox {
+    background: #087e39;
+}
+
+.nvidia {
+    background: #76b900;
+    color: #101800;
+}
+
+.note {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #8995ae;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8995ae;
+    font-size: 12px;
+}
+</style>
 </head>
+
 <body>
 
-  <header>Xbox Gaming</header>
+<header>
+    <div class="logo">FORTNITE <span>CLOUD</span></div>
+    <div>Cloud Gaming</div>
+</header>
 
-  <iframe
-    src="https://www.xbox.com/play"
-    allow="fullscreen; autoplay; gamepad"
-    allowfullscreen>
-  </iframe>
+<main>
+    <div class="panel">
 
-  <div class="fallback">
-    <p>If Xbox cannot load inside this page:</p>
-    <a href="https://www.xbox.com/play">
-      Open Xbox Cloud Gaming
-    </a>
-  </div>
+        <div class="tag">NEXT GENERATION GAMING</div>
+
+        <h1>FORTNITE</h1>
+
+        <p class="description">
+            Play Fortnite through cloud gaming.
+            Stream the game directly to your device
+            without needing a powerful gaming PC.
+        </p>
+
+        <a class="play xbox"
+           href="https://www.xbox.com/play"
+           target="_blank"
+           rel="noopener">
+           PLAY WITH XBOX CLOUD
+        </a>
+
+        <a class="play nvidia"
+           href="https://play.geforcenow.com/"
+           target="_blank"
+           rel="noopener">
+           PLAY WITH GEFORCE NOW
+        </a>
+
+        <div class="note">
+            Cloud gaming requires an account and a stable internet connection.
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    Independent gaming launcher · Not affiliated with Epic Games
+</footer>
 
 </body>
 </html>
