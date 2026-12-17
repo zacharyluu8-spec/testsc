@@ -1,360 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#141914">
-  <title>Cloud Play — Unofficial Homepage Demo</title>
+  <title>Xbox Gaming Portal</title>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-
-    :root {
-      --bg: #141914;
-      --panel: #202720;
-      --text: #f5f7f1;
-      --muted: #a9b3a5;
-      --line: #364034;
-      --green: #b3ee78;
-      --display: "Barlow Condensed", sans-serif;
-      --body: "DM Sans", sans-serif;
+    * {
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 5px; }
-    .disclaimer { background: #293323; color: #d3dfc9; text-align: center; padding: 9px 20px; font-size: 11px; }
-    header { border-bottom: 1px solid var(--line); }
-    .nav { max-width: 1440px; margin: auto; padding: 20px 5%; display: flex; align-items: center; gap: 35px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -.8px; white-space: nowrap; }
-    .mark { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #203417; display: grid; place-items: center; font-size: 23px; }
-    nav { display: flex; gap: 25px; font-size: 12px; color: var(--muted); }
-    nav a:hover { color: var(--green); }
-    .search { margin-left: auto; position: relative; width: 230px; }
-    .search span { position: absolute; left: 13px; top: 9px; color: var(--muted); }
-    input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 11px 12px 11px 35px; color: var(--text); font-size: 12px; }
-    .avatar { width: 34px; height: 34px; border: 1px solid var(--line); background: #35422f; color: var(--green); border-radius: 50%; display: grid; place-items: center; font-size: 11px; }
-    main { max-width: 1440px; margin: auto; padding: 34px 5% 60px; }
-    .welcome { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: 10px; color: var(--green); }
-    h1 { font-size: 24px; margin: 7px 0 0; font-weight: 500; letter-spacing: -.8px; }
-    .demo-pill { border: 1px solid var(--line); border-radius: 30px; padding: 7px 12px; font-size: 10px; color: var(--muted); white-space: nowrap; }
 
-    .hero { position: relative; min-height: 410px; overflow: hidden; border-radius: 9px; background: #304942; isolation: isolate; display: flex; align-items: center; }
-    .landscape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#101b18ed 0%,#15251b99 43%,transparent 75%); z-index: -1; }
-    .hero-copy { padding: 45px; max-width: 570px; }
-    .label { display: inline-block; font-size: 9px; letter-spacing: .14em; background: #d9f0c91a; border: 1px solid #d9f0c940; padding: 7px 10px; border-radius: 3px; }
-    .hero h2 { font: 600 clamp(48px,6vw,78px)/.94 var(--display); text-transform: uppercase; letter-spacing: -.8px; margin: 22px 0 16px; }
-    .hero p { color: #d1dacf; line-height: 1.75; font-size: 13px; max-width: 340px; margin-bottom: 25px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 25px; background: var(--green); color: #1f3116; border: 0; padding: 13px 20px; font-weight: 700; font-size: 12px; border-radius: 4px; transition: .2s; }
-    .button:hover { background: #cdffa4; transform: translateY(-2px); }
-    .button:active { transform: scale(.97); }
-    .hero-index { position: absolute; bottom: 24px; right: 28px; display: flex; align-items: center; gap: 8px; font-size: 10px; color: #e4eddd; }
-    .hero-index i { width: 25px; height: 3px; background: var(--green); }
-    .hero-index i:last-child { background: #ffffff40; width: 12px; }
-
-    .platforms { display: flex; align-items: center; gap: 22px; padding: 20px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-    .platforms p { margin: 0 auto 0 0; font-size: 12px; color: var(--muted); }
-    .platform-link { display: flex; gap: 12px; align-items: center; font-size: 12px; font-weight: 600; }
-    .platform-link:hover { color: var(--green); }
-    .platform-link span { font-size: 18px; color: var(--green); }
-
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 35px 0 19px; }
-    .section-head h2 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: -.5px; }
-    .section-head p { color: var(--muted); font-size: 11px; margin: 7px 0 0; }
-    .filters { display: flex; gap: 7px; }
-    .filter { padding: 8px 13px; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 30px; font-size: 10px; transition: .2s; }
-    .filter:hover, .filter[aria-pressed="true"] { background: var(--green); color: #203417; border-color: var(--green); }
-    .games { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
-    .game { min-width: 0; animation: reveal .6s both; }
-    .game:nth-child(2) { animation-delay: .08s; }
-    .game:nth-child(3) { animation-delay: .16s; }
-    .game:nth-child(4) { animation-delay: .24s; }
-    .game[hidden] { display: none; }
-    .poster { width: 100%; border: 0; padding: 0; aspect-ratio: 4/5; border-radius: 6px; position: relative; overflow: hidden; text-align: left; color: white; background: #314135; isolation: isolate; transition: transform .25s, box-shadow .25s; }
-    .poster:hover { transform: translateY(-5px); box-shadow: 0 14px 25px #0004; }
-    .poster:active { transform: scale(.98); }
-    .poster svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-    .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%,#06100cd9); z-index: -1; }
-    .poster-tag { position: absolute; top: 13px; left: 13px; font-size: 8px; letter-spacing: .1em; border: 1px solid #ffffff40; background: #101b1880; backdrop-filter: blur(8px); padding: 5px 7px; }
-    .poster-title { position: absolute; bottom: 23px; left: 20px; font: 600 clamp(30px,3vw,43px)/.95 var(--display); text-transform: uppercase; }
-    .game-bottom { display: flex; justify-content: space-between; gap: 10px; margin-top: 13px; }
-    .game h3 { font-size: 12px; margin: 0 0 5px; font-weight: 600; }
-    .game p { color: var(--muted); font-size: 10px; margin: 0; }
-    .save { flex-shrink: 0; width: 29px; height: 29px; border: 1px solid var(--line); color: var(--muted); background: transparent; border-radius: 50%; transition: .2s; }
-    .save:hover, .save[aria-pressed="true"] { color: var(--green); border-color: var(--green); background: #b3ee7810; }
-    #empty { padding: 30px 0; color: var(--muted); font-size: 13px; }
-    .bottom-note { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 25px; display: flex; justify-content: space-between; gap: 25px; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .bottom-note strong { color: var(--text); display: block; font-size: 13px; margin-bottom: 3px; }
-    footer { padding: 20px 5%; border-top: 1px solid var(--line); max-width: 1440px; margin: auto; color: var(--muted); font-size: 10px; line-height: 1.8; }
-    dialog { color: var(--text); background: var(--panel); border: 1px solid #59684e; border-radius: 10px; width: min(480px,90vw); padding: 28px; }
-    dialog::backdrop { background: #060b07cc; backdrop-filter: blur(7px); }
-    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    dialog h2 { font: 600 35px var(--display); margin: 0; }
-    dialog p { font-size: 13px; line-height: 1.9; color: var(--muted); margin: 20px 0; }
-    .close { background: transparent; border: 1px solid var(--line); color: var(--text); font-size: 20px; width: 32px; height: 32px; border-radius: 50%; }
-    .reveal { animation: reveal .7s both; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-
-    @media(max-width:950px) {
-      .nav { gap: 20px; } nav { gap: 16px; }
-      .search { width: 190px; }
-      .games { grid-template-columns: repeat(2,1fr); }
-      .poster { aspect-ratio: 1; }
-      .poster-title { font-size: 45px; }
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
     }
-    @media(max-width:600px) {
-      .disclaimer { font-size: 9px; }
-      .nav { flex-wrap: wrap; padding: 17px 5%; gap: 17px; }
-      nav { margin-left: auto; font-size: 11px; }
-      .avatar { display: none; }
-      .search { width: 100%; margin: 0; }
-      main { padding-top: 25px; }
-      h1 { font-size: 21px; }
-      .demo-pill { font-size: 9px; }
-      .hero { min-height: 370px; }
-      .hero-copy { padding: 28px; }
-      .hero h2 { font-size: 59px; }
-      .hero::after { background: linear-gradient(90deg,#101b18ed,#15251b70); }
-      .hero-index { right: 18px; bottom: 18px; }
-      .platforms { gap: 17px; }
-      .platforms p { width: 100%; }
-      .section-head { align-items: start; flex-direction: column; gap: 17px; }
-      .games { gap: 15px; }
-      .poster { aspect-ratio: 3/4; }
-      .poster-title { font-size: 30px; left: 13px; bottom: 16px; }
-      .poster-tag { left: 9px; top: 9px; font-size: 7px; }
-      .game h3 { font-size: 11px; }
-      .bottom-note { flex-direction: column; gap: 15px; }
+
+    header {
+      background: #107c10;
+      padding: 18px 25px;
+      font-size: 22px;
+      font-weight: bold;
     }
-    @media(prefers-reduced-motion:reduce) {
-      *, *::before, *::after { animation: none!important; transition: none!important; }
+
+    main {
+      padding: 20px;
+    }
+
+    .game-window {
+      width: 100%;
+      height: calc(100vh - 115px);
+      min-height: 400px;
+      background: #222;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
     }
   </style>
 </head>
+
 <body>
-  <div class="disclaimer">UNOFFICIAL HOMEPAGE DEMO · Xbox-inspired layout, original branding and fictional games. No streaming or sign-in.</div>
+
   <header>
-    <div class="nav">
-      <a class="brand" href="#" aria-label="Cloud Play home"><span class="mark" aria-hidden="true">↗</span> cloud play</a>
-      <nav aria-label="Main navigation"><a href="#library">Discover</a><a href="#platforms">Platforms</a></nav>
-      <label class="search">
-        <span aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Search the demo library" aria-label="Search fictional games">
-      </label>
-      <span class="avatar" title="Demo profile">CP</span>
-    </div>
+    Xbox Gaming Portal
   </header>
 
   <main>
-    <div class="welcome reveal">
-      <div><span class="eyebrow">Your cloud gaming home</span><h1>Good games. Great possibilities.</h1></div>
-      <span class="demo-pill">Browse-only demo</span>
+    <div class="game-window">
+      <iframe
+        src="https://www.xbox.com/play"
+        allow="fullscreen; autoplay; gamepad"
+        allowfullscreen>
+      </iframe>
     </div>
-
-    <section class="hero reveal" aria-labelledby="hero-title">
-      <svg class="landscape" viewBox="0 0 1200 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#71928a"/><stop offset="1" stop-color="#d3d8af"/></linearGradient>
-          <linearGradient id="river" x2="0" y2="1"><stop stop-color="#b3cda2"/><stop offset="1" stop-color="#597b6b"/></linearGradient>
-        </defs>
-        <path fill="url(#sky)" d="M0 0H1200V450H0Z"/>
-        <circle cx="890" cy="108" r="68" fill="#e2e6b4"/>
-        <path d="M0 270L180 115L330 260L470 130L620 253L800 82L930 230L1065 132L1200 250V450H0Z" fill="#66887e"/>
-        <path d="M610 255L800 82L863 155L810 138L786 156L752 145Z" fill="#d2dbbd"/>
-        <path d="M0 310L230 230L390 315L560 205L715 310L930 207L1200 293V450H0Z" fill="#3d6254"/>
-        <path d="M735 285L835 450H1020L760 285Z" fill="url(#river)"/>
-        <path d="M0 360L250 303L485 374L663 323L710 450H0Z" fill="#213e31"/>
-        <path d="M955 362L1080 275L1200 302V450H1010Z" fill="#274a37"/>
-        <g fill="#173526">
-          <path d="M995 250L965 330H984V390H1005V330H1025Z"/>
-          <path d="M1095 200L1050 330H1080V410H1110V330H1140Z"/>
-          <path d="M1150 260L1118 350H1140V420H1160V350H1182Z"/>
-        </g>
-        <path d="M875 327V303L882 296L890 304V327Z" fill="#15281e"/>
-        <path d="M880 327L875 349M885 327L895 349" stroke="#15281e" stroke-width="5"/>
-      </svg>
-      <div class="hero-copy">
-        <span class="label">FEATURED FICTIONAL ADVENTURE</span>
-        <h2 id="hero-title">Beyond the<br>ordinary.</h2>
-        <p>Wander into a world worth getting lost in. Discover The Last Horizon in this interactive homepage mockup.</p>
-        <button class="button preview" data-title="The Last Horizon">Explore the demo <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="hero-index" aria-hidden="true">FEATURED <i></i><i></i></div>
-    </section>
-
-    <section class="platforms" id="platforms" aria-label="Official cloud gaming platforms">
-      <p>Looking for real cloud gaming?</p>
-      <a class="platform-link" href="https://www.xbox.com/play" target="_blank" rel="noopener noreferrer">Xbox Cloud Gaming <span aria-hidden="true">↗</span></a>
-      <a class="platform-link" href="https://play.geforcenow.com/" target="_blank" rel="noopener noreferrer">GeForce NOW <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section id="library" aria-labelledby="library-title">
-      <div class="section-head">
-        <div><h2 id="library-title">Find your next adventure</h2><p>Original artwork. Fictional titles. A familiar browsing experience.</p></div>
-        <div class="filters" aria-label="Filter library">
-          <button class="filter" data-filter="all" aria-pressed="true">All games</button>
-          <button class="filter" data-filter="adventure" aria-pressed="false">Adventure</button>
-          <button class="filter" data-filter="racing" aria-pressed="false">Racing</button>
-          <button class="filter" data-filter="saved" aria-pressed="false">Saved</button>
-        </div>
-      </div>
-
-      <div class="games">
-        <article class="game" data-title="The Last Horizon" data-category="adventure">
-          <button class="poster preview" data-title="The Last Horizon" aria-label="Preview The Last Horizon">
-            <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path fill="#c58b52" d="M0 0H300V380H0Z"/><circle cx="207" cy="97" r="52" fill="#ffe1a1"/>
-              <path d="M0 214L80 109L149 205L212 138L300 231V380H0Z" fill="#986544"/>
-              <path d="M0 270L120 195L194 262L300 219V380H0Z" fill="#594b35"/>
-              <path d="M128 380L150 242H157L184 380" fill="#d9b879"/>
-              <path d="M150 241V218L157 211L164 220V242Z" fill="#293428"/>
-            </svg>
-            <span class="poster-tag">DEMO · ADVENTURE</span><span class="poster-title">The Last<br>Horizon</span>
-          </button>
-          <div class="game-bottom"><div><h3>The Last Horizon</h3><p>Adventure · Fictional title</p></div><button class="save" aria-label="Save The Last Horizon" aria-pressed="false">+</button></div>
-        </article>
-
-        <article class="game" data-title="Overdrive Coast" data-category="racing">
-          <button class="poster preview" data-title="Overdrive Coast" aria-label="Preview Overdrive Coast">
-            <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path fill="#6aa1a4" d="M0 0H300V380H0Z"/><circle cx="218" cy="91" r="61" fill="#d3e1b3"/>
-              <path d="M0 202L89 102L168 200L244 149L300 198V380H0Z" fill="#3e7778"/>
-              <path d="M-80 380L211 182H237L93 380Z" fill="#263a3d"/>
-              <path d="M15 380L225 183" stroke="#cce6cf" stroke-width="3" stroke-dasharray="20 18"/>
-              <g transform="translate(109 211) rotate(-17)">
-                <path d="M0 42L11 12L62 8L85 26L94 49L0 57Z" fill="#d4ef83"/>
-                <path d="M20 17L59 13L72 28L12 32Z" fill="#234842"/>
-                <circle cx="18" cy="52" r="9" fill="#142627"/><circle cx="76" cy="48" r="9" fill="#142627"/>
-              </g>
-            </svg>
-            <span class="poster-tag">DEMO · RACING</span><span class="poster-title">Overdrive<br>Coast</span>
-          </button>
-          <div class="game-bottom"><div><h3>Overdrive Coast</h3><p>Racing · Fictional title</p></div><button class="save" aria-label="Save Overdrive Coast" aria-pressed="false">+</button></div>
-        </article>
-
-        <article class="game" data-title="Wildwood" data-category="adventure">
-          <button class="poster preview" data-title="Wildwood" aria-label="Preview Wildwood">
-            <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path fill="#849d6b" d="M0 0H300V380H0Z"/><circle cx="156" cy="130" r="81" fill="#d7e3b0"/>
-              <path d="M0 380V0H45L59 380M240 380L253 0H300V380" fill="#253e2d"/>
-              <path d="M41 40L111 89M257 58L200 100" stroke="#253e2d" stroke-width="14"/>
-              <path d="M56 380L81 183H103L113 380M197 380L209 209H229L244 380" fill="#446044"/>
-              <path d="M112 380L150 235L194 380" fill="#b7c482"/>
-              <path d="M148 242V219L154 213L161 220V242Z" fill="#263c2d"/>
-              <g fill="#edf3c0"><circle cx="107" cy="154" r="2"/><circle cx="197" cy="183" r="2"/><circle cx="172" cy="110" r="2"/></g>
-            </svg>
-            <span class="poster-tag">DEMO · ADVENTURE</span><span class="poster-title">Wildwood</span>
-          </button>
-          <div class="game-bottom"><div><h3>Wildwood</h3><p>Adventure · Fictional title</p></div><button class="save" aria-label="Save Wildwood" aria-pressed="false">+</button></div>
-        </article>
-
-        <article class="game" data-title="Orbital Echo" data-category="adventure">
-          <button class="poster preview" data-title="Orbital Echo" aria-label="Preview Orbital Echo">
-            <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path fill="#263d50" d="M0 0H300V380H0Z"/>
-              <circle cx="215" cy="130" r="85" fill="#8db9bd"/>
-              <ellipse cx="215" cy="130" rx="136" ry="30" fill="none" stroke="#cce0c3" stroke-width="9" transform="rotate(-30 215 130)"/>
-              <g fill="#dce8d4"><circle cx="44" cy="66" r="2"/><circle cx="119" cy="31" r="2"/><circle cx="74" cy="154" r="2"/><circle cx="265" cy="33" r="2"/><circle cx="154" cy="224" r="2"/></g>
-              <path d="M0 320L74 244L154 298L235 244L300 285V380H0Z" fill="#142933"/>
-              <path d="M123 249L131 231H152L161 249L157 280H128Z" fill="#d9e6cb"/>
-              <rect x="134" y="236" width="15" height="13" rx="5" fill="#385666"/>
-              <path d="M132 277L126 299M151 277L160 299" stroke="#d9e6cb" stroke-width="8"/>
-            </svg>
-            <span class="poster-tag">DEMO · ADVENTURE</span><span class="poster-title">Orbital<br>Echo</span>
-          </button>
-          <div class="game-bottom"><div><h3>Orbital Echo</h3><p>Adventure · Fictional title</p></div><button class="save" aria-label="Save Orbital Echo" aria-pressed="false">+</button></div>
-        </article>
-      </div>
-      <p id="empty" role="status" hidden>No titles match. Try another search or filter.</p>
-    </section>
-
-    <aside class="bottom-note">
-      <div><strong>A homepage mockup, not a streaming service.</strong>Search, filter, save favorites, and preview fictional titles.</div>
-      <div>Official platform links open in new tabs.<br>This demo never asks for Microsoft or NVIDIA credentials.</div>
-    </aside>
   </main>
 
-  <footer>© <span id="year"></span> Cloud Play · Independent UI concept. Not affiliated with Microsoft or NVIDIA. Xbox and GeForce NOW belong to their respective owners.</footer>
-
-  <dialog id="preview-dialog" aria-labelledby="preview-title">
-    <div class="dialog-head"><h2 id="preview-title">Game preview</h2><button class="close" aria-label="Close preview">×</button></div>
-    <p>This is a fictional title in an interactive homepage mockup. No actual game launches here. For real streaming, use the official platform links on the homepage.</p>
-    <button class="button close-dialog">Back to browsing</button>
-  </dialog>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const games = [...document.querySelectorAll(".game")];
-    const filters = [...document.querySelectorAll(".filter")];
-    const search = document.getElementById("search");
-    let activeFilter = "all";
-    let saved = new Set();
-
-    try {
-      const stored = JSON.parse(localStorage.getItem("cloud-play-saved") || "[]");
-      if (Array.isArray(stored)) saved = new Set(stored.filter(value => typeof value === "string"));
-    } catch {}
-
-    function updateSaveButtons() {
-      games.forEach(game => {
-        const button = game.querySelector(".save");
-        const isSaved = saved.has(game.dataset.title);
-        button.setAttribute("aria-pressed", String(isSaved));
-        button.setAttribute("aria-label", `${isSaved ? "Unsave" : "Save"} ${game.dataset.title}`);
-        button.textContent = isSaved ? "✓" : "+";
-      });
-    }
-
-    function filterGames() {
-      const query = search.value.trim().toLowerCase();
-      let visible = 0;
-      games.forEach(game => {
-        const matchesSearch = game.dataset.title.toLowerCase().includes(query);
-        const matchesFilter = activeFilter === "all" ||
-          (activeFilter === "saved" ? saved.has(game.dataset.title) : game.dataset.category === activeFilter);
-        game.hidden = !(matchesSearch && matchesFilter);
-        if (!game.hidden) visible++;
-      });
-      document.getElementById("empty").hidden = visible > 0;
-    }
-
-    filters.forEach(button => button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter;
-      filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
-      filterGames();
-    }));
-
-    search.addEventListener("input", filterGames);
-
-    games.forEach(game => game.querySelector(".save").addEventListener("click", () => {
-      const title = game.dataset.title;
-      saved.has(title) ? saved.delete(title) : saved.add(title);
-      try { localStorage.setItem("cloud-play-saved", JSON.stringify([...saved])); } catch {}
-      updateSaveButtons();
-      filterGames();
-    }));
-
-    const dialog = document.getElementById("preview-dialog");
-    document.querySelectorAll(".preview").forEach(button => button.addEventListener("click", () => {
-      document.getElementById("preview-title").textContent = button.dataset.title;
-      dialog.showModal();
-    }));
-    dialog.querySelectorAll(".close, .close-dialog").forEach(button =>
-      button.addEventListener("click", () => dialog.close())
-    );
-    dialog.addEventListener("click", event => {
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-
-    updateSaveButtons();
-    filterGames();
-  </script>
 </body>
 </html>
