@@ -1,32 +1,64 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xbox Alias</title>
-
+  <title>Xbox Gaming</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
-      background: #111;
-      color: white;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
       margin: 0;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: white;
     }
 
-    h1 {
-      font-size: 28px;
+    header {
+      background: #107c10;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    iframe {
+      width: 100%;
+      height: calc(100vh - 60px);
+      border: none;
+      background: #111;
+    }
+
+    .fallback {
       text-align: center;
+      padding: 20px;
+    }
+
+    a {
+      color: white;
+      background: #107c10;
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
     }
   </style>
 </head>
-
 <body>
-  <h1>Xbox Alias Works!</h1>
+
+  <header>Xbox Gaming</header>
+
+  <iframe
+    src="https://www.xbox.com/play"
+    allow="fullscreen; autoplay; gamepad"
+    allowfullscreen>
+  </iframe>
+
+  <div class="fallback">
+    <p>If Xbox cannot load inside this page:</p>
+    <a href="https://www.xbox.com/play">
+      Open Xbox Cloud Gaming
+    </a>
+  </div>
+
 </body>
 </html>
