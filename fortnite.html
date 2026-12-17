@@ -1,105 +1,38 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fortnite Cloud</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-* { box-sizing: border-box; }
 body {
-  margin: 0;
-  background: #101525;
+  background: #10172b;
   color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 20px;
+  font-family: Arial;
   text-align: center;
-  background: #080d19;
-  font-size: 24px;
-  font-weight: bold;
-}
-main {
-  max-width: 1000px;
-  margin: 35px auto;
-  padding: 15px;
-  text-align: center;
+  padding: 60px 15px;
 }
 button {
-  padding: 13px 22px;
-  margin: 7px;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 15px;
-}
-.xbox { background: #107c41; color: white; }
-.nvidia { background: #76b900; color: black; }
-#game {
-  width: 100%;
-  height: 650px;
-  margin-top: 20px;
-  border: 2px solid #384766;
-  border-radius: 10px;
-  background: #080d19;
-}
-iframe {
-  width: 100%;
-  height: 100%;
+  background: #107c41;
+  color: white;
   border: none;
+  padding: 18px 30px;
   border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
 }
-p { color: #b9c5da; }
 </style>
 </head>
 <body>
 
-<header>FORTNITE CLOUD</header>
+<h1>FORTNITE CLOUD</h1>
+<p>Launching Fortnite Cloud Gaming...</p>
 
-<main>
-  <h1>Play Fortnite</h1>
-  <p>Choose your cloud gaming service below.</p>
-
-  <button class="xbox" onclick="openGame('xbox')">
-    Xbox Cloud Gaming
-  </button>
-
-  <button class="nvidia" onclick="openGame('nvidia')">
-    GeForce NOW
-  </button>
-
-  <div id="game">
-    <iframe
-      id="player"
-      title="Cloud Gaming"
-      src="about:blank"
-      allow="fullscreen; autoplay; gamepad">
-    </iframe>
-  </div>
-
-  <p id="status">
-    Select a cloud gaming service to get started.
-  </p>
-</main>
+<button onclick="launch()">LAUNCH FORTNITE</button>
 
 <script>
-function openGame(service) {
-  const player = document.getElementById("player");
-  const status = document.getElementById("status");
-
-  if (service === "xbox") {
-    player.src = "https://www.xbox.com/play";
-    status.textContent =
-      "If Xbox blocks embedding, open Xbox Cloud Gaming directly.";
-  }
-
-  if (service === "nvidia") {
-    player.src = "https://play.geforcenow.com/";
-    status.textContent =
-      "If GeForce NOW blocks embedding, open it directly.";
-  }
+function launch() {
+  window.open("https://www.xbox.com/play", "_blank");
 }
 </script>
 
