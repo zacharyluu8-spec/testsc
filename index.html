@@ -4,63 +4,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xbox Gaming Portal</title>
-
+  <title>Xbox</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
       background: #111;
-      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
       font-family: Arial, sans-serif;
     }
 
-    header {
+    a {
       background: #107c10;
-      padding: 18px 25px;
-      font-size: 22px;
-      font-weight: bold;
+      color: white;
+      padding: 18px 35px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 20px;
     }
 
-    main {
-      padding: 20px;
-    }
-
-    .game-window {
-      width: 100%;
-      height: calc(100vh - 115px);
-      min-height: 400px;
-      background: #222;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    a:hover {
+      background: #159615;
     }
   </style>
 </head>
-
 <body>
 
-  <header>
-    Xbox Gaming Portal
-  </header>
-
-  <main>
-    <div class="game-window">
-      <iframe
-        src="https://www.xbox.com/play"
-        allow="fullscreen; autoplay; gamepad"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </main>
+  <a href="https://www.xbox.com/play">
+    Launch Xbox Cloud Gaming
+  </a>
 
 </body>
 </html>
